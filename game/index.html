@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — The Ashen Court</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<main id="table">
+  <section id="foe-bar" class="hero-bar foe"></section>
+  <section id="foe-board" class="board-row foe" aria-label="Opponent board"></section>
+
+  <div id="midline">
+    <div id="turn-banner">EMBERFALL DUEL</div>
+    <div id="hint">Pick a card, or click a ready creature to attack.</div>
+    <button id="end-turn" type="button">End Turn ⏎</button>
+  </div>
+
+  <section id="player-board" class="board-row player" aria-label="Your board"></section>
+  <section id="player-bar" class="hero-bar player"></section>
+  <section id="hand" aria-label="Your hand"></section>
+</main>
+
+<aside id="log-panel">
+  <h2>Court Chronicle</h2>
+  <ol id="log"></ol>
+  <div id="legend">
+    <span class="el-ember">▲ Ember</span><span class="el-tide">● Tide</span>
+    <span class="el-thorn">✦ Thorn</span><span class="el-void">◆ Void</span>
+  </div>
+  <p class="keys">Keys: <b>1–8</b> card · <b>Tab</b> attacker · <b>←→</b> target ·
+  <b>Enter</b> confirm · <b>Space</b> end turn · <b>H</b> help · <b>M</b> mute</p>
+  <div class="panel-btns">
+    <button id="help-btn" type="button">How to play</button>
+    <button id="mute-btn" type="button">Sound: on</button>
+    <button id="restart-btn" type="button">New duel</button>
+  </div>
+</aside>
+
+<div id="floaters" aria-hidden="true"></div>
+
+<div id="title-screen" class="overlay">
+  <div class="title-inner">
+    <p class="kicker">A CARD DUEL IN THE ASHEN COURT</p>
+    <h1>EMBERFALL<br><span>DUEL</span></h1>
+    <p class="tagline">Four elements. One throne of ash. Outplay the Warden —
+    every card you hold is a decision, every Guard a door you must break.</p>
+    <div id="title-fan" aria-hidden="true"></div>
+    <div class="difficulty" role="group" aria-label="Difficulty">
+      <button type="button" data-diff="casual">Casual · Warden 18♥</button>
+      <button type="button" data-diff="warden" class="picked">Warden · 22♥</button>
+      <button type="button" data-diff="nightmare">Nightmare · 26♥</button>
+    </div>
+    <button id="play-btn" type="button">⚔ &nbsp;Enter the Court</button>
+    <p class="title-keys">Mouse or keyboard · 1–8 play a card · Tab + arrows attack · Space ends your turn</p>
+  </div>
+</div>
+
+<div id="help-screen" class="overlay hidden">
+  <div class="sheet">
+    <h2>How the duel works</h2>
+    <ul>
+      <li><b>Goal:</b> bring the Ashen Warden from 22♥ to 0 before he does the same to you (24♥).</li>
+      <li><b>Mana:</b> you gain one crystal a turn, up to 10. Cards cost the blue gem in their corner.</li>
+      <li><b>Creatures</b> enter tired (no attack the turn they arrive) unless they have <b>Rush</b>.</li>
+      <li><b>Guard</b> creatures must be attacked before anything behind them.</li>
+      <li><b>Ward</b> shrugs off the first hit · <b>Venom</b> kills any creature it wounds ·
+          <b>Drain</b> heals your hero · <b>Grow</b> swells each turn · <b>Blast</b> sears a foe on arrival ·
+          <b>Echo</b> draws a card.</li>
+      <li>Combat is mutual: attacker and defender wound each other at once. Read the Warden's
+          board, trade up, and save removal for his Guard wall.</li>
+      <li>Run out of deck and fatigue bites harder every draw. Finish him first.</li>
+    </ul>
+    <button id="help-close" type="button">Back to the table</button>
+  </div>
+</div>
+
+<div id="end-screen" class="overlay hidden">
+  <div class="sheet end-sheet">
+    <p class="kicker" id="end-kicker">THE COURT DECIDES</p>
+    <h2 id="end-title">Victory</h2>
+    <p id="end-line"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" type="button">Duel again</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
